@@ -248,23 +248,40 @@ AI 모델의 분석 결과를 웹에서 확인할 수 있도록 **FastAPI 기반
 Masto-Net/
 ├── README.md
 ├── requirements.txt
-├── docs/
-│   └── usecase_sequence_diagram.uml
+├── usecase_sequence_diagram.uml
+├── __init__.py
+├── dino_nn.py
 │
-├── src/
-│   └── training/
-│       └── dinov2/
-│           ├── unimodal_model/
-│           ├── multimodal_model/
-│           ├── roi_fusion/
-│           ├── dual_roi_fusion/
-│           ├── recall_optimization/
-│           └── baselines/
+├── app/                         # FastAPI 기반 웹 데모
 │
-└── app/
-    ├── main.py
-    └── home.html
+├── baselines/                   # 베이스라인 모델 비교
+├── unimodal_model/              # DINOv2 단일모달 모델
+├── multimodal_model/            # 2-Input 멀티모달 모델
+├── roi_fusion/                  # ROI 기반 모델 학습 및 평가
+├── dual_roi_fusion/             # Triple-Input(Dual-ROI) 모델
+├── recall_optimization/         # 악성 재현율 개선 실험
+│
+└── src/
+    └── training/
+        └── dinov2/             # 원본 프로젝트 구조에 맞춘 모델 코드
 ```
+
+### 주요 폴더 설명
+
+| 폴더 / 파일 | 설명 |
+|---|---|
+| `app/` | FastAPI 기반 AI 분석 웹 데모 |
+| `unimodal_model/` | DINOv2 기반 유방촬영술·초음파 단일모달 학습 및 평가 |
+| `multimodal_model/` | Cross-Attention 및 Gated Fusion 기반 멀티모달 모델 |
+| `roi_fusion/` | 초음파 ROI 생성 및 ROI 기반 모델 학습 |
+| `dual_roi_fusion/` | Triple-Input(Dual-ROI) 모델 구현 및 평가 |
+| `recall_optimization/` | 악성 재현율 개선을 위한 학습 및 평가 실험 |
+| `baselines/` | 베이스라인 모델 성능 비교 |
+| `src/training/dinov2/` | 원본 프로젝트의 패키지 경로를 유지한 AI 모델 소스코드 |
+| `dino_nn.py` | DINOv2 관련 모델 코드 |
+| `usecase_sequence_diagram.uml` | 시스템 설계 UML 문서 |
+
+※ 현재 GitHub에는 일부 AI 모델 코드가 최상위 폴더와 `src/training/dinov2/` 경로에 중복으로 등록되어 있습니다. 추후 프로젝트 구조를 정리할 때 `src/training/dinov2/` 경로로 통일할 예정입니다.
 
 **주요 폴더 설명**
 
